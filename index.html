@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akshay Ghadge - Mobile App Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ===== RESET & BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #0a0a0a;
+      --secondary: #ffffff;
+      --accent: #0066ff;
+      --accent-hover: #0052cc;
+      --gray-50: #fafafa;
+      --gray-100: #f5f5f5;
+      --gray-200: #e5e5e5;
+      --gray-300: #d4d4d4;
+      --gray-400: #a3a3a3;
+      --gray-500: #737373;
+      --gray-600: #525252;
+      --gray-700: #404040;
+      --gray-800: #262626;
+      --gray-900: #171717;
+      --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      --gradient-hero: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--secondary);
+      color: var(--primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* ===== INTERACTIVE PARTICLE BACKGROUND ===== */
+    .particle-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #particleCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: transparent;
+    }
+
+    /* ===== BACKGROUND NOISE ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.02'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ===== NAVIGATION ===== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 20px 48px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      z-index: 1000;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    nav.scrolled {
+      padding: 16px 48px;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: var(--shadow-sm);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .availability-badge {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      padding: 6px 12px;
+      border: 1px solid var(--accent);
+      border-radius: 20px;
+      background: rgba(0, 122, 255, 0.05);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 140px 48px 100px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(250, 250, 250, 0.15) 0%, rgba(255, 255, 255, 0.15) 100%);
+      z-index: 2;
+    }
+
+    .hero-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(240, 147, 251, 0.06) 0%, transparent 50%);
+      z-index: 0;
+    }
+
+    .hero-gradient {
+      position: absolute;
+      width: 800px;
+      height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(102, 126, 234, 0.12) 0%, transparent 70%);
+      top: -400px;
+      right: -400px;
+      animation: float 25s ease-in-out infinite;
+      filter: blur(60px);
+    }
+
+    .hero-gradient::after {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(118, 75, 162, 0.1) 0%, transparent 70%);
+      bottom: -300px;
+      left: -300px;
+      animation: float 20s ease-in-out infinite reverse;
+      filter: blur(50px);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(-50px, -50px) rotate(180deg); }
+    }
+
+    .hero-content {
+      max-width: 1000px;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .hero-greeting {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero-headline {
+      font-size: clamp(56px, 9vw, 112px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -3px;
+      margin-bottom: 28px;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.4s forwards;
+      background-size: 200% 200%;
+      animation: fadeInUp 0.8s ease 0.4s forwards, gradientShift 8s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .hero-subtitle {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 400;
+      color: var(--gray-600);
+      margin-bottom: 32px;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.6s forwards;
+      line-height: 1.7;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.7s forwards;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 40px;
+      font-weight: 800;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+      line-height: 1.2;
+      letter-spacing: -1px;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--gray-600);
+      margin-top: 8px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.8s forwards;
+    }
+
+    .btn {
+      padding: 16px 32px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+      display: inline-block;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--secondary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+      background: var(--gray-900);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--gray-300);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary);
+      color: var(--secondary);
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-secondary:active {
+      transform: translateY(0);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== SECTION STYLES ===== */
+    section {
+      padding: 140px 48px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 100px;
+    }
+
+    .section-title {
+      font-size: clamp(40px, 5.5vw, 72px);
+      font-weight: 800;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .section-subtitle {
+      font-size: 20px;
+      color: var(--gray-600);
+      max-width: 640px;
+      margin: 0 auto;
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    /* ===== SKILLS SECTION ===== */
+    .skills {
+      background: rgba(245, 245, 245, 0.2);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    .skill-card {
+      background: var(--secondary);
+      padding: 32px;
+      border-radius: 16px;
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      opacity: 0;
+      transform: translateY(30px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gradient-1);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .skill-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .skill-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--gray-300);
+    }
+
+    .skill-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .skill-icon {
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+
+    .skill-name {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .skill-category {
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* ===== EXPERIENCE SECTION ===== */
+    .experience-timeline {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+      padding-left: 60px;
+    }
+
+    .timeline-line {
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent) 0%, transparent 100%);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 80px;
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .timeline-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -50px;
+      top: 8px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 4px solid var(--secondary);
+      box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.1);
+    }
+
+    .timeline-content {
+      background: var(--secondary);
+      padding: 40px;
+      border-radius: 16px;
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+
+    .timeline-content::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--gradient-1);
+      transform: scaleY(0);
+      transition: transform 0.4s ease;
+    }
+
+    .timeline-content:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateX(6px);
+      border-color: var(--gray-300);
+    }
+
+    .timeline-content:hover::before {
+      transform: scaleY(1);
+    }
+
+    .timeline-company {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+
+    .timeline-role {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .timeline-period {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .timeline-achievements {
+      list-style: none;
+    }
+
+    .timeline-achievements li {
+      padding: 8px 0;
+      padding-left: 24px;
+      position: relative;
+      color: #555;
+    }
+
+    .timeline-achievements li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ===== PROJECTS SECTION ===== */
+    .projects {
+      background: rgba(245, 245, 245, 0.2);
+    }
+
+    .projects-grid {
+      display: grid;
+      gap: 40px;
+      margin-top: 60px;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .project-card {
+      background: var(--secondary);
+      border-radius: 20px;
+      padding: 48px;
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      opacity: 0;
+      transform: translateY(30px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--gradient-1);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .project-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.02) 0%, rgba(118, 75, 162, 0.02) 100%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+
+    .project-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--gray-300);
+    }
+
+    .project-card:hover::before {
+      transform: scaleY(1);
+    }
+
+    .project-card:hover::after {
+      opacity: 1;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+      gap: 24px;
+    }
+
+    .project-header-left {
+      flex: 1;
+    }
+
+    .project-number {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-family: 'Courier New', monospace;
+    }
+
+    .project-category {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .project-title {
+      font-size: clamp(32px, 4vw, 44px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+      line-height: 1.2;
+      color: var(--primary);
+    }
+
+    .project-image-small {
+      width: 120px;
+      height: 80px;
+      border-radius: 12px;
+      background: var(--gradient-1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-md);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-image-small::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .project-card:hover .project-image-small {
+      transform: scale(1.05);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .project-card:hover .project-image-small::before {
+      left: 100%;
+    }
+
+    .project-description {
+      font-size: 17px;
+      color: var(--gray-600);
+      margin-bottom: 24px;
+      line-height: 1.75;
+      max-width: 100%;
+    }
+
+    .project-metrics {
+      display: flex;
+      gap: 32px;
+      margin: 24px 0;
+      flex-wrap: wrap;
+      padding: 24px;
+      background: linear-gradient(135deg, var(--gray-50) 0%, var(--gray-100) 100%);
+      border-radius: 12px;
+      border: 1px solid var(--gray-200);
+    }
+
+    .metric-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .metric-value {
+      font-size: 24px;
+      font-weight: 700;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: var(--gray-600);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .tech-pill {
+      padding: 6px 14px;
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray-700);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .tech-pill:hover {
+      background: var(--primary);
+      color: var(--secondary);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ===== ABOUT SECTION ===== */
+    .about-content {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .about-image {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 24px;
+      background: var(--gradient-1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 48px;
+      font-weight: 700;
+      box-shadow: var(--shadow-xl);
+      animation: float 6s ease-in-out infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-image::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+      animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .about-text {
+      font-size: 18px;
+      line-height: 1.85;
+      color: var(--gray-700);
+    }
+
+    .about-text h3 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: var(--primary);
+      letter-spacing: -1px;
+    }
+
+    .about-text p {
+      margin-bottom: 20px;
+    }
+
+    .code-snippet {
+      background: #0d1117;
+      border-radius: 16px;
+      padding: 32px;
+      margin: 32px 0;
+      overflow-x: auto;
+      font-family: 'SF Mono', 'Monaco', 'Cascadia Code', 'Courier New', monospace;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+    }
+
+    .code-snippet::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--gradient-1);
+      border-radius: 16px 16px 0 0;
+    }
+
+    .code-snippet pre {
+      margin: 0;
+      color: #d4d4d4;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .code-snippet .keyword {
+      color: #569cd6;
+    }
+
+    .code-snippet .string {
+      color: #ce9178;
+    }
+
+    .code-snippet .function {
+      color: #dcdcaa;
+    }
+
+    .code-snippet .comment {
+      color: #6a9955;
+    }
+
+    /* ===== CERTIFICATIONS SECTION ===== */
+    .certifications {
+      background: rgba(245, 245, 245, 0.2);
+    }
+
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    .cert-card {
+      background: var(--secondary);
+      padding: 32px;
+      border-radius: 16px;
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border-left: 4px solid var(--accent);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cert-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.02) 0%, rgba(118, 75, 162, 0.02) 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .cert-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--gray-300);
+    }
+
+    .cert-card:hover::before {
+      opacity: 1;
+    }
+
+    .cert-name {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+
+    .cert-issuer {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 4px;
+    }
+
+    .cert-date {
+      font-size: 12px;
+      color: #999;
+    }
+
+    /* ===== CONTACT SECTION ===== */
+    .contact {
+      background: rgba(245, 245, 245, 0.2);
+    }
+
+    .contact-content {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--primary);
+      transition: transform 0.3s ease;
+    }
+
+    .contact-link:hover {
+      transform: translateY(-4px);
+    }
+
+    .contact-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--secondary);
+      border: 1px solid var(--gray-200);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: var(--shadow-md);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .contact-link:hover .contact-icon {
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+    }
+
+    .contact-form {
+      margin-top: 60px;
+      text-align: left;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 16px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 12px;
+      font-size: 16px;
+      font-family: inherit;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      background: var(--secondary);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.1);
+      background: var(--gray-50);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      padding: 60px 48px;
+      text-align: center;
+      border-top: 1px solid var(--gray-200);
+    }
+
+    .footer-text {
+      color: #666;
+      font-size: 14px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      nav {
+        padding: 16px 24px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .availability-badge {
+        display: none;
+      }
+
+      section {
+        padding: 80px 24px;
+      }
+
+      .hero {
+        padding: 100px 24px 60px;
+      }
+
+      .hero-cta {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .experience-timeline {
+        padding-left: 40px;
+      }
+
+      .timeline-dot {
+        left: -30px;
+      }
+
+      .project-card {
+        padding: 32px 24px;
+      }
+
+      .project-header {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .project-image-small {
+        width: 100%;
+        height: 120px;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .contact-links {
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .hero-stats {
+        gap: 32px;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+
+      .code-snippet {
+        font-size: 12px;
+      }
+    }
+
+    /* ===== CURSOR EFFECT ===== */
+    .cursor-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.2s ease;
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .cursor-dot {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">AG</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="availability-badge">Available for opportunities</div>
+    </div>
+  </nav>
+
+  <!-- Interactive Particle Background -->
+  <div class="particle-background">
+    <canvas id="particleCanvas"></canvas>
+  </div>
+
+  <!-- Cursor Effect -->
+  <div class="cursor-dot" id="cursor"></div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-background"></div>
+    <div class="hero-gradient"></div>
+    <div class="hero-content">
+      <div class="hero-greeting">Hi, I'm</div>
+      <h1 class="hero-headline">Akshay Ghadge</h1>
+      <p class="hero-subtitle">Mobile App Developer</p>
+      <p class="hero-subtitle" style="font-size: clamp(18px, 2.5vw, 22px); margin-bottom: 32px;">Building high-performance, scalable mobile applications that power enterprise-grade solutions. 8+ years of crafting robust iOS and Android apps at leading companies.</p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number">8+</span>
+          <span class="stat-label">Years Experience</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">9+</span>
+          <span class="stat-label">Spot Awards</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">15+</span>
+          <span class="stat-label">Apps Shipped</span>
+        </div>
+      </div>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-secondary">Contact Me</a>
+      </div>
+      <div style="margin-top: 60px; text-align: center; opacity: 0; animation: fadeInUp 0.8s ease 1s forwards;">
+        <p style="font-size: 14px; color: #999;">Scroll to explore</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="skills">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">Skills & Expertise</h2>
+        <p class="section-subtitle">Technologies and tools I work with to build exceptional mobile experiences</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card" data-category="mobile">
+          <div class="skill-icon">📱</div>
+          <div class="skill-name">iOS Development</div>
+          <div class="skill-category">Mobile</div>
+        </div>
+        <div class="skill-card" data-category="mobile">
+          <div class="skill-icon">🤖</div>
+          <div class="skill-name">Android Development</div>
+          <div class="skill-category">Mobile</div>
+        </div>
+        <div class="skill-card" data-category="language">
+          <div class="skill-icon">⚡</div>
+          <div class="skill-name">Swift</div>
+          <div class="skill-category">Language</div>
+        </div>
+        <div class="skill-card" data-category="framework">
+          <div class="skill-icon">🔧</div>
+          <div class="skill-name">Ionic</div>
+          <div class="skill-category">Framework</div>
+        </div>
+        <div class="skill-card" data-category="language">
+          <div class="skill-icon">🐍</div>
+          <div class="skill-name">Python</div>
+          <div class="skill-category">Language</div>
+        </div>
+        <div class="skill-card" data-category="language">
+          <div class="skill-icon">☕</div>
+          <div class="skill-name">Java</div>
+          <div class="skill-category">Language</div>
+        </div>
+        <div class="skill-card" data-category="framework">
+          <div class="skill-icon">📐</div>
+          <div class="skill-name">Xamarin</div>
+          <div class="skill-category">Framework</div>
+        </div>
+        <div class="skill-card" data-category="language">
+          <div class="skill-icon">#</div>
+          <div class="skill-name">C#</div>
+          <div class="skill-category">Language</div>
+        </div>
+        <div class="skill-card" data-category="iot">
+          <div class="skill-icon">🔌</div>
+          <div class="skill-name">Raspberry Pi</div>
+          <div class="skill-category">IoT</div>
+        </div>
+        <div class="skill-card" data-category="iot">
+          <div class="skill-icon">🌐</div>
+          <div class="skill-name">IoT</div>
+          <div class="skill-category">IoT</div>
+        </div>
+        <div class="skill-card" data-category="tool">
+          <div class="skill-icon">💻</div>
+          <div class="skill-name">Xcode</div>
+          <div class="skill-category">Tool</div>
+        </div>
+        <div class="skill-card" data-category="tool">
+          <div class="skill-icon">🛠️</div>
+          <div class="skill-name">Android Studio</div>
+          <div class="skill-category">Tool</div>
+        </div>
+        <div class="skill-card" data-category="language">
+          <div class="skill-icon">⚙️</div>
+          <div class="skill-name">C++</div>
+          <div class="skill-category">Language</div>
+        </div>
+        <div class="skill-card" data-category="cms">
+          <div class="skill-icon">🌍</div>
+          <div class="skill-name">WordPress</div>
+          <div class="skill-category">CMS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience" class="experience">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">Work Experience</h2>
+        <p class="section-subtitle">Building products and leading teams at innovative companies</p>
+      </div>
+      <div class="experience-timeline">
+        <div class="timeline-line"></div>
+        
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-company">Microlise</div>
+            <div class="timeline-role">Software Engineer</div>
+            <div class="timeline-period">December 2023 - Present</div>
+            <ul class="timeline-achievements">
+              <li>Spot Award Of the Month - For proactive measures to ensure iOS security (June 2023)</li>
+              <li>Spot Award Of the Month - For new DPM application release to AppStore (July 2023)</li>
+              <li>Spot Award Of the Month - For substantial contribution to iOS work for SPOD (August 2023)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-company">Softenger</div>
+            <div class="timeline-role">Mobility Developer</div>
+            <div class="timeline-period">January 2022 - January 2023</div>
+            <ul class="timeline-achievements">
+              <li>Spot Award Of the Month - For contribution to successful completion and closure of planned AWS Cloud Migration from old ON PREM Infrastructure (April 2022)</li>
+              <li>Spot Award for Performance Excellence - For handling Cert renewal for MyReceipts in numerous deliveries, demonstrating excellent teamwork and communication skills (December 2022)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-company">Yan It Solutions Pvt. Ltd.</div>
+            <div class="timeline-role">Senior iOS Developer</div>
+            <div class="timeline-period">September 2016 - December 2021</div>
+            <ul class="timeline-achievements">
+              <li>Ripple Effect award - Appreciation for performance (June 2018)</li>
+              <li>Excellence award - Effective contribution, dedication and commitment (September 2019)</li>
+              <li>Award of Commendable Support - For ongoing contribution and continued work (August 2020)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="projects">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-subtitle">Products I've built that solve real-world problems</p>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-header-left">
+              <div class="project-number">01</div>
+              <div class="project-category">Microlise</div>
+              <h3 class="project-title">DPM - Driver Performance Management</h3>
+            </div>
+            <div class="project-image-small">DPM</div>
+          </div>
+          <p class="project-description">The Driver Performance Management mobile application empowers drivers to improve their driving performance by providing detailed analysis anytime, anywhere. DPM gives drivers a comprehensive view of their performance against several criteria and suggests tips and improvements.</p>
+          <div class="project-metrics">
+            <div class="metric-item">
+              <span class="metric-value">AppStore</span>
+              <span class="metric-label">Published</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">iOS/Ionic</span>
+              <span class="metric-label">Platform</span>
+            </div>
+          </div>
+          <div class="project-tech">
+            <span class="tech-pill">iOS</span>
+            <span class="tech-pill">Ionic</span>
+            <span class="tech-pill">Swift</span>
+            <span class="tech-pill">Performance Analytics</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-header-left">
+              <div class="project-number">02</div>
+              <div class="project-category">Microlise</div>
+              <h3 class="project-title">Microlise SmartPOD</h3>
+            </div>
+            <div class="project-image-small">SmartPOD</div>
+          </div>
+          <p class="project-description">A comprehensive app for managing deliveries with proof of delivery. This paperless solution improves delivery and collection accuracy, enhances customer service, and reduces administrative costs. Features include secure logon, signature/image capture, vehicle checks, and integrated route guidance.</p>
+          <div class="project-metrics">
+            <div class="metric-item">
+              <span class="metric-value">10K+</span>
+              <span class="metric-label">Edge Devices</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">iOS/Android</span>
+              <span class="metric-label">Platform</span>
+            </div>
+          </div>
+          <div class="project-tech">
+            <span class="tech-pill">iOS</span>
+            <span class="tech-pill">Android</span>
+            <span class="tech-pill">Barcode Scanning</span>
+            <span class="tech-pill">Route Guidance</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-header-left">
+              <div class="project-number">03</div>
+              <div class="project-category">CBRE</div>
+              <h3 class="project-title">MyReceipts</h3>
+            </div>
+            <div class="project-image-small">MyReceipts</div>
+          </div>
+          <p class="project-description">Mobile application that enables users to submit photos of receipts and upload them along with related data to PeopleSoft. Successfully deployed Android/iOS native application for CBRE employees with rebranding changes, resolved vulnerabilities, and contributed to AWS Cloud Migration from On-Prem Infrastructure.</p>
+          <div class="project-metrics">
+            <div class="metric-item">
+              <span class="metric-value">AWS</span>
+              <span class="metric-label">Cloud Migration</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">iOS/Android</span>
+              <span class="metric-label">Native Apps</span>
+            </div>
+          </div>
+          <div class="project-tech">
+            <span class="tech-pill">iOS</span>
+            <span class="tech-pill">Android</span>
+            <span class="tech-pill">AWS</span>
+            <span class="tech-pill">Cloud Migration</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-header-left">
+              <div class="project-number">04</div>
+              <div class="project-category">Arora Engineers</div>
+              <h3 class="project-title">Arora ATLAS Mobile</h3>
+            </div>
+            <div class="project-image-small">ATLAS</div>
+          </div>
+          <p class="project-description">Introduces mobility and Geospatial integration into the Enterprise Asset Management landscape. Designed for facilities operators and maintenance technicians, allowing stress-free management of assets and work orders in the field with integrations to leading EAM providers.</p>
+          <div class="project-metrics">
+            <div class="metric-item">
+              <span class="metric-value">EAM</span>
+              <span class="metric-label">Integration</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">Geospatial</span>
+              <span class="metric-label">Technology</span>
+            </div>
+          </div>
+          <div class="project-tech">
+            <span class="tech-pill">iOS</span>
+            <span class="tech-pill">Ionic</span>
+            <span class="tech-pill">EAM</span>
+            <span class="tech-pill">Geospatial</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-header-left">
+              <div class="project-number">05</div>
+              <div class="project-category">Arora Engineers</div>
+              <h3 class="project-title">InfaxTrax Enterprise</h3>
+            </div>
+            <div class="project-image-small">InfaxTrax</div>
+          </div>
+          <p class="project-description">App that notifies Custodial Workers of Cleaning Alerts and allows them to manage tasks performed and inventory used during restroom cleaning. Features BLE Beacon scanning, task selection, and inventory tracking for comprehensive cleaning management.</p>
+          <div class="project-metrics">
+            <div class="metric-item">
+              <span class="metric-value">BLE</span>
+              <span class="metric-label">Beacon Tech</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">IoT</span>
+              <span class="metric-label">Integration</span>
+            </div>
+          </div>
+          <div class="project-tech">
+            <span class="tech-pill">iOS</span>
+            <span class="tech-pill">BLE Beacons</span>
+            <span class="tech-pill">IoT</span>
+            <span class="tech-pill">Enterprise</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-subtitle">A bit more about my journey</p>
+      </div>
+      <div class="about-content">
+        <div class="about-image">AG</div>
+        <div class="about-text">
+          <h3 style="font-size: 28px; font-weight: 700; margin-bottom: 20px; color: var(--primary);">Crafting Mobile Apps That Scale</h3>
+          <p>I'm a results-driven Mobile App Developer with a proven track record of building enterprise-grade mobile applications that handle millions of users.</p>
+          <p>With over eight years at leading companies like Microlise, Softenger, and Yan It Solutions, I've architected and delivered high-performance mobile solutions that have earned me multiple Spot Awards and recognition for excellence.</p>
+          <p>My expertise spans the full mobile spectrum—from designing native iOS apps with Swift to building cross-platform solutions with Ionic and Xamarin. I thrive in challenging environments where performance optimization and clean architecture are paramount.</p>
+          <p>Beyond coding, I'm passionate about mobile architecture, mentoring developers, and continuously pushing the boundaries of what's possible with mobile technology. When I'm not optimizing apps or containerizing applications, you'll find me playing basketball, chess, or exploring new IoT projects.</p>
+          
+          <div class="code-snippet">
+            <pre><span class="keyword">class</span> <span class="function">MobileAppDeveloper</span> {
+    <span class="keyword">let</span> name = <span class="string">"Akshay Ghadge"</span>
+    <span class="keyword">let</span> role = <span class="string">"Mobile App Developer"</span>
+    <span class="keyword">let</span> location = <span class="string">"Pune, India"</span>
+    <span class="keyword">let</span> languages = [<span class="string">"Swift"</span>, <span class="string">"Java"</span>, <span class="string">"Python"</span>]
+    
+    <span class="keyword">func</span> <span class="function">currentFocus</span>() -> [<span class="string">String</span>] {
+        <span class="keyword">return</span> [
+            <span class="string">"Scalable Mobile Apps"</span>,
+            <span class="string">"iOS Architecture"</span>,
+            <span class="string">"Performance Optimization"</span>
+        ]
+    }
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications Section -->
+  <section id="certifications" class="certifications">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">Credentials</h2>
+        <p class="section-subtitle">Certifications & Achievements</p>
+      </div>
+      <div class="certs-grid">
+        <div class="cert-card">
+          <div class="cert-name">Master of Computer Science</div>
+          <div class="cert-issuer">Fergusson College, University of Pune</div>
+          <div class="cert-date">Graduated with 70%</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-name">iOS Development</div>
+          <div class="cert-issuer">8+ Years Professional Experience</div>
+          <div class="cert-date">Multiple Spot Awards</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-name">Mobile App Architecture</div>
+          <div class="cert-issuer">Enterprise Solutions</div>
+          <div class="cert-date">15+ Apps Shipped</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-name">Notable Achievements</div>
+          <div class="cert-issuer">🏆 9+ Spot Awards</div>
+          <div class="cert-date">Excellence & Performance Recognition</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">Let's Build Something Great</h2>
+        <p class="section-subtitle">Open to discussing new projects, creative ideas, or opportunities to be part of your vision.</p>
+      </div>
+      <div class="contact-content">
+        <div class="contact-links">
+          <a href="mailto:akshay.ghadge@example.com" class="contact-link">
+            <div class="contact-icon">✉️</div>
+            <span>Email</span>
+            <span style="font-size: 12px; color: #666; margin-top: 4px;">akshay.ghadge@gmail.com</span>
+          </a>
+          <a href="https://linkedin.com/in/akshay-ghadge-in" target="_blank" class="contact-link">
+            <div class="contact-icon">💼</div>
+            <span>LinkedIn</span>
+            <span style="font-size: 12px; color: #666; margin-top: 4px;">akshay-ghadge-in</span>
+          </a>
+          <a href="tel:+918169836994" class="contact-link">
+            <div class="contact-icon">📞</div>
+            <span>Phone</span>
+            <span style="font-size: 12px; color: #666; margin-top: 4px;">+91 816-983-6994</span>
+          </a>
+        </div>
+        <div style="text-align: center; margin: 32px 0; color: #666; font-size: 14px;">
+          <p>Pune, Maharashtra, India</p>
+        </div>
+        <div class="contact-form">
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-text">
+      <p style="font-size: 16px; font-weight: 600; margin-bottom: 8px;">AG</p>
+      <p>Crafting scalable mobile solutions, one app at a time.</p>
+      <p style="margin-top: 16px;">© 2024 Akshay Ghadge. Built with passion and precision.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ===== NAVBAR SCROLL EFFECT =====
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      
+      if (currentScroll > 100) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+      
+      lastScroll = currentScroll;
+    });
+
+    // ===== SMOOTH SCROLLING =====
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // ===== INTERSECTION OBSERVER FOR ANIMATIONS =====
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    // Observe skill cards
+    document.querySelectorAll('.skill-card').forEach(card => {
+      observer.observe(card);
+    });
+
+    // Observe timeline items
+    document.querySelectorAll('.timeline-item').forEach(item => {
+      observer.observe(item);
+    });
+
+    // Observe project cards
+    document.querySelectorAll('.project-card').forEach(card => {
+      observer.observe(card);
+    });
+
+    // ===== INTERACTIVE PARTICLE BACKGROUND - ANTIGRAVITY EFFECT (OPTIMIZED) =====
+    function initParticleSystem() {
+      const canvas = document.getElementById('particleCanvas');
+      if (!canvas) {
+        console.error('Canvas not found');
+        return;
+      }
+
+      const ctx = canvas.getContext('2d');
+      let mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+      let particles = [];
+      
+      // Configuration - optimized for performance
+      const particleCount = 120; // Reduced for better performance
+      const connectionDistance = 120;
+      const mouseInfluence = 200;
+      const repulsionStrength = 0.15;
+      const particleSize = 2.5;
+      const particleColor = 'rgba(102, 126, 234, 0.7)';
+      const connectionColor = 'rgba(102, 126, 234, 0.15)';
+      
+      // Center exclusion zone - particles avoid center area where text is
+      let centerExclusionRadius = Math.min(window.innerWidth, window.innerHeight) * 0.4;
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
+
+      // Set canvas size with proper DPI
+      function resizeCanvas() {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.scale(dpr, dpr);
+        canvas.style.width = rect.width + 'px';
+        canvas.style.height = rect.height + 'px';
+      }
+      resizeCanvas();
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        // Recalculate center exclusion
+        centerExclusionRadius = Math.min(window.innerWidth, window.innerHeight) * 0.4;
+      });
+
+      // Check if point is in center exclusion zone
+      function isInExclusionZone(x, y) {
+        const dx = x - centerX;
+        const dy = y - centerY;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        return distance < centerExclusionRadius;
+      }
+
+      // Get random position outside exclusion zone
+      function getRandomPositionOutsideCenter() {
+        let x, y, attempts = 0;
+        do {
+          // Prefer edges - 70% chance to spawn near edges
+          if (Math.random() < 0.7) {
+            const edge = Math.floor(Math.random() * 4);
+            switch(edge) {
+              case 0: // Top edge
+                x = Math.random() * window.innerWidth;
+                y = Math.random() * (window.innerHeight * 0.2);
+                break;
+              case 1: // Right edge
+                x = window.innerWidth - Math.random() * (window.innerWidth * 0.2);
+                y = Math.random() * window.innerHeight;
+                break;
+              case 2: // Bottom edge
+                x = Math.random() * window.innerWidth;
+                y = window.innerHeight - Math.random() * (window.innerHeight * 0.2);
+                break;
+              case 3: // Left edge
+                x = Math.random() * (window.innerWidth * 0.2);
+                y = Math.random() * window.innerHeight;
+                break;
+            }
+          } else {
+            x = Math.random() * window.innerWidth;
+            y = Math.random() * window.innerHeight;
+          }
+          attempts++;
+        } while (isInExclusionZone(x, y) && attempts < 50);
+        return { x, y };
+      }
+
+      // Particle class
+      class Particle {
+        constructor() {
+          const pos = getRandomPositionOutsideCenter();
+          this.x = pos.x;
+          this.y = pos.y;
+          this.vx = (Math.random() - 0.5) * 0.4;
+          this.vy = (Math.random() - 0.5) * 0.4;
+          this.radius = particleSize;
+        }
+
+        update() {
+          // Move particle
+          this.x += this.vx;
+          this.y += this.vy;
+
+          // Keep particles away from center exclusion zone
+          const dx = this.x - centerX;
+          const dy = this.y - centerY;
+          const distToCenter = Math.sqrt(dx * dx + dy * dy);
+          
+          if (distToCenter < centerExclusionRadius + 20) {
+            // Push particle away from center
+            const angle = Math.atan2(dy, dx);
+            const pushForce = (centerExclusionRadius + 20 - distToCenter) / 20;
+            this.vx += Math.cos(angle) * pushForce * 0.1;
+            this.vy += Math.sin(angle) * pushForce * 0.1;
+          }
+
+          // Wrap around edges
+          if (this.x < 0) this.x = window.innerWidth;
+          if (this.x > window.innerWidth) this.x = 0;
+          if (this.y < 0) this.y = window.innerHeight;
+          if (this.y > window.innerHeight) this.y = 0;
+
+          // Mouse interaction - strong repulsion (antigravity effect)
+          const dxMouse = mouse.x - this.x;
+          const dyMouse = mouse.y - this.y;
+          const distance = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
+
+          if (distance < mouseInfluence && distance > 0) {
+            const force = (mouseInfluence - distance) / mouseInfluence;
+            const angle = Math.atan2(dyMouse, dxMouse);
+            const repulsion = force * repulsionStrength * (1 + force);
+            
+            // Apply repulsion (particles move away from mouse)
+            this.vx -= Math.cos(angle) * repulsion;
+            this.vy -= Math.sin(angle) * repulsion;
+          }
+
+          // Friction for smooth deceleration
+          this.vx *= 0.97;
+          this.vy *= 0.97;
+
+          // Limit velocity for stability
+          const maxVel = 3;
+          const vel = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+          if (vel > maxVel) {
+            this.vx = (this.vx / vel) * maxVel;
+            this.vy = (this.vy / vel) * maxVel;
+          }
+        }
+
+        draw() {
+          // Only draw if outside exclusion zone
+          if (!isInExclusionZone(this.x, this.y)) {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+            ctx.fillStyle = particleColor;
+            ctx.fill();
+          }
+        }
+      }
+
+      // Initialize particles
+      for (let i = 0; i < particleCount; i++) {
+        particles.push(new Particle());
+      }
+
+      // Mouse tracking - throttled for performance
+      let targetMouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+      let lastMouseUpdate = 0;
+      document.addEventListener('mousemove', (e) => {
+        const now = Date.now();
+        if (now - lastMouseUpdate > 16) { // ~60fps throttle
+          targetMouse.x = e.clientX;
+          targetMouse.y = e.clientY;
+          lastMouseUpdate = now;
+        }
+      });
+
+      // Smooth mouse interpolation
+      function updateMouse() {
+        mouse.x += (targetMouse.x - mouse.x) * 0.2;
+        mouse.y += (targetMouse.y - mouse.y) * 0.2;
+        requestAnimationFrame(updateMouse);
+      }
+      updateMouse();
+
+      // Optimized connection drawing - only draw visible connections
+      function drawConnections() {
+        for (let i = 0; i < particles.length; i++) {
+          // Skip if particle is in exclusion zone
+          if (isInExclusionZone(particles[i].x, particles[i].y)) continue;
+          
+          for (let j = i + 1; j < particles.length; j++) {
+            // Skip if other particle is in exclusion zone
+            if (isInExclusionZone(particles[j].x, particles[j].y)) continue;
+            
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < connectionDistance) {
+              const opacity = (1 - distance / connectionDistance) * 0.3;
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(102, 126, 234, ${opacity})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      // Optimized animation loop
+      let lastFrameTime = 0;
+      function animate(currentTime) {
+        // Throttle to ~60fps
+        if (currentTime - lastFrameTime >= 16) {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+          // Draw connections first (behind particles)
+          drawConnections();
+
+          // Update and draw particles
+          particles.forEach(particle => {
+            particle.update();
+            particle.draw();
+          });
+
+          lastFrameTime = currentTime;
+        }
+        requestAnimationFrame(animate);
+      }
+
+      // Start animation
+      animate(0);
+    }
+
+    // Initialize when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initParticleSystem);
+    } else {
+      initParticleSystem();
+    }
+
+    // ===== CURSOR EFFECT =====
+    const cursor = document.getElementById('cursor');
+    let mouseX = 0;
+    let mouseY = 0;
+    let cursorX = 0;
+    let cursorY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function animateCursor() {
+      cursorX += (mouseX - cursorX) * 0.1;
+      cursorY += (mouseY - cursorY) * 0.1;
+      cursor.style.left = cursorX + 'px';
+      cursor.style.top = cursorY + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+
+    if (window.innerWidth >= 1024) {
+      animateCursor();
+    }
+
+    // ===== CONTACT FORM HANDLING =====
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thank you for your message! I\'ll get back to you soon.');
+      contactForm.reset();
+    });
+
+    // ===== PARALLAX EFFECT FOR PROJECT IMAGES =====
+    const projectCards = document.querySelectorAll('.project-card');
+    
+    window.addEventListener('scroll', () => {
+      projectCards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+        
+        if (isVisible) {
+          const scrolled = window.pageYOffset;
+          const rate = scrolled * -0.5;
+          const image = card.querySelector('.project-image');
+          if (image) {
+            image.style.transform = `translateY(${rate * 0.1}px)`;
+          }
+        }
+      });
+    });
+
+    // ===== STAGGER ANIMATION FOR SKILL CARDS =====
+    const skillCards = document.querySelectorAll('.skill-card');
+    skillCards.forEach((card, index) => {
+      card.style.transitionDelay = `${index * 0.05}s`;
+    });
+
+    // ===== TEXT REVEAL ANIMATION =====
+    const textReveal = (element) => {
+      const text = element.textContent;
+      element.textContent = '';
+      element.style.opacity = '1';
+      
+      text.split('').forEach((char, index) => {
+        const span = document.createElement('span');
+        span.textContent = char === ' ' ? '\u00A0' : char;
+        span.style.opacity = '0';
+        span.style.animation = `fadeInUp 0.5s ease ${index * 0.02}s forwards`;
+        element.appendChild(span);
+      });
+    };
+
+    // ===== INITIALIZE ON LOAD =====
+    window.addEventListener('load', () => {
+      // Add fade-in to body
+      document.body.style.opacity = '0';
+      setTimeout(() => {
+        document.body.style.transition = 'opacity 0.5s ease';
+        document.body.style.opacity = '1';
+      }, 100);
+    });
+  </script>
+</body>
+</html>
